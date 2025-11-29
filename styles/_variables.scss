@@ -1,0 +1,18 @@
+@use 'helpers' as *;
+
+:root{
+  --color-light: #fff;
+  --color-psevdo-light: #F9FBFF;
+  --color-grey-light: #EDF0F5;
+  --color-grey-dark: #151D28;
+  --color-grey-dark-alt: #232C38;
+  --color-accent: #C7A17A;
+  --color-primary: #415167;
+  --color-beige: #F9F5E8;
+
+  --project-width: 1400px;
+  --section-padding-top: #{fluid(40,90)};
+  --section-padding-bottom: #{fluid(60,130)};
+
+  --transition: all 0.25s ease;
+}

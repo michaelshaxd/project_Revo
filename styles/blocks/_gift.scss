@@ -1,0 +1,131 @@
+@use '../helpers' as *;
+
+.gift{
+  display: flex;
+  column-gap: 64px;
+  background-color: var(--color-light);
+  border: 1px solid var(--color-grey-light);
+  max-width: 880px;
+  margin-left: auto;
+  position: relative;
+
+  @include tablet{
+    flex-direction: column;
+    max-width: none;
+  }
+
+  &__images{
+    @include flex-center;
+    max-width: 240px;
+    translate: -80px 0;
+    scale: 2;
+
+    @include laptop-s{
+      scale: 1.5;
+      translate: 0;
+    }
+
+    @include tablet{
+      translate: 40% 0;
+    }
+
+    @include mobile{
+      translate: 20% 0;
+      scale: 1.2;
+    }
+  }
+
+  &__image{
+    display: none;
+
+    &.is-showing{
+      display: block;
+    }
+  }
+
+  &__title{
+    margin-bottom: 12px;
+  }
+
+  &__subtitle{
+    color: var(--color-accent);
+    margin-bottom: 6px;
+  }
+
+  &__description{
+    margin-bottom: 24px;
+  }
+
+  &__characteristics{
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: fluid(35,46);
+    max-width: 400px;
+  }
+
+  &__body{
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    text-align: left;
+    padding-block: fluid(24,64);
+
+    @include tablet{
+      max-width: 600px;
+      padding-inline: fluid(20,50);
+    }
+    
+    &.is-showing{
+      display: block;
+    }
+  }
+
+  &__buttons{
+    flex-shrink: 0;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    width: 88px;
+    margin-left: auto;
+
+    @include tablet{
+      width: 100%;
+      height: fluid(50,80);
+      grid-template-rows: 1fr;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__button{
+    @include flex-center;
+    font-size: fluid(25,30);
+    font-weight: 900;
+    font-family: 'Montserrat', sans-serif;
+    color: rgba(65, 81, 103, 0.3);
+    border: 1px solid var(--color-grey-light);
+    background-color: rgba(237, 240, 245, 0.3);
+    transition: var(--transition);
+
+    &.is-active{
+      color: var(--color-primary);
+      background-color: var(--color-light);
+      cursor: auto;
+    }
+
+    @include hover{
+      &:not(.is-active){
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__link{
+    @include mobile{
+      &::after{
+        left: calc(100% + 50px);
+      }
+    }
+  }
+}

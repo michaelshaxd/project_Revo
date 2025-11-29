@@ -1,0 +1,30 @@
+@use './fonts';
+@use './normalize';
+@use './variables';
+@use './globals';
+@use 'helpers/media';
+@use 'helpers/mixins';
+@use 'helpers/functions';
+
+@use './blocks/link-click-aria';
+@use './blocks/button';
+@use './blocks/burger';
+@use './blocks/header';
+@use './blocks/video';
+@use './blocks/overlay';
+
+@use './blocks/section';
+@use './blocks/features';
+
+@use './blocks/content-wrapper';
+@use './blocks/content-card';
+@use './blocks/favorite';
+
+@use './blocks/giftset';
+@use './blocks/gift';
+@use './blocks/characteristic';
+
+@use './blocks/combo';
+
+@use './blocks/footer';
+

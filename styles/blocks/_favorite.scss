@@ -1,0 +1,43 @@
+@use '../helpers' as *;
+
+.favorite{
+  background-image: linear-gradient(
+    to right,
+    var(--color-primary) 0%,
+    var(--color-primary) 19.6%,
+    var(--color-psevdo-light) 19.6%,
+    var(--color-psevdo-light) 100%,
+  );
+  position: relative;
+
+  &__title{
+    @include mobile{
+      color: var(--color-accent);
+    }
+  }
+
+  &__content-wrapper{
+    &::before{
+      background-color: rgba(65, 81, 103, 0.7);
+    }
+
+    &::after{
+      background-color: rgba(249, 251, 255, 0.7);
+    }
+  }
+
+  &__content-body{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: fluid(20,32) fluid(16,30);
+  }
+
+  .content-card{
+    min-width: fluid(420,560);
+
+    &__info{
+      display: block;
+      width: 100%;
+    }
+  }
+}

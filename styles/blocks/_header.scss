@@ -1,0 +1,117 @@
+@use '../helpers' as *;
+
+.header{
+  display: flex;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  @include tablet{
+    height: auto;
+    flex-direction: column;
+    padding-inline: 20px;
+  }
+
+  &__text{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 50px;
+    padding-block: fluid(25,72) fluid(40,64);
+    padding-left: fluid(20,110);
+    z-index: 200;
+    max-width: 370px;
+  }
+
+  &__logo{
+    align-self: start;
+  }
+
+  &__title-line{
+    padding-inline: 10px;
+
+    &:nth-child(2){
+      position: relative;
+
+      animation-name: titleColorChange;
+      animation-duration: 1.5s;
+      animation-timing-function: ease-in;
+      animation-fill-mode: forwards;
+
+      &::before{
+        position: absolute;
+        right: -5%;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: -100;
+
+        content:'';
+        height: 110%;
+        background-color: var(--color-accent);
+
+        animation-name: titleBackgroundColor;
+        animation-duration: 1.5s;
+        animation-timing-function: ease;
+        animation-fill-mode: forwards;
+      }
+    }
+  }
+
+  &__video-wrapper{
+    height: 100vh;
+    position: relative;
+    z-index: 100;
+    max-width: 745px;
+
+    @include tablet{
+      height: fluid(450,600);
+      max-width: none;
+    }
+  }
+
+  &__video-btn{
+    @include square(54);
+    @include abs-center;
+    @include flex-center;
+
+    background-color: var(--color-light);
+    border-radius: 50%;
+    transition: var(--transition);
+
+    &.is-hidden{
+      display: none !important;
+    }
+
+    @include hover{
+      background-color: var(--color-accent);
+
+      *{
+        color: var(--color-light);
+      }
+    }
+
+    &:active{
+      background-color: #b28b5e;
+    }
+  }
+}
+
+@keyframes titleBackgroundColor {
+  0%{
+    width: 0;
+  }
+
+  100%{
+    width: 110%;
+  }
+}
+
+@keyframes titleColorChange {
+  0%{
+    color: var(--color-primary);
+  }
+
+  100%{
+    color: var(--color-light);
+  }
+}

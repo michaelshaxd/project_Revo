@@ -1,0 +1,44 @@
+@use '../helpers' as *;
+
+.button{
+  @include flex-center;
+  width: 166px;
+  height: 38px;
+  background-color: var(--color-accent);
+  border-radius: 19px;
+  position: relative;
+
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-psevdo-light);
+  transition: var(--transition);
+  border: 1px solid var(--color-accent);
+
+  &::after{
+    content:'CHI TIẾT';
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: 700;
+    width: 70px;
+
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 130px);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  @include hover{
+    background-color: var(--color-psevdo-light);
+    color: var(--color-accent);
+  }
+
+  &--small{
+    width: 134px;
+    height: 32px;
+
+    &::after {
+      left: calc(100% + 30px);
+    }
+  }
+}

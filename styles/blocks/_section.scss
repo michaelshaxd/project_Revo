@@ -1,0 +1,16 @@
+@use '../helpers' as *;
+
+.section{
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  text-align: center;
+
+  &__title{
+    color: var(--color-primary);
+    margin-bottom: fluid(36,72);
+  }
+
+  &__subtitle{
+    color: var(--color-primary);
+  }
+}

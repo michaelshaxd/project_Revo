@@ -1,0 +1,35 @@
+@use '../helpers' as *;
+
+.content-card{
+  display: flex;
+  scroll-snap-align: start;
+  box-shadow: 0 3px 10px 0 #c3c3c3;
+  background-color: var(--color-light);
+
+  &__image{
+    width: fluid(150,235);
+    height: 100%;
+  }
+
+  &__info{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: start;
+    padding: fluid(20,42);
+  }
+
+  &__price{
+    color: var(--color-accent);
+    margin-bottom: 8px;
+  }
+
+  &__title{
+    color: var(--color-grey-dark-alt);
+    margin-bottom: fluid(15,20);
+  }
+
+  &__description{
+    margin-bottom: fluid(20,28);
+  }
+}

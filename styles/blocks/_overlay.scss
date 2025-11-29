@@ -1,0 +1,84 @@
+@use '../helpers' as *;
+
+.overlay{
+  padding-block: fluid(40,70);
+  padding-left: fluid(46,66);
+  width: 307px;
+  height: 100vh;
+  background-color: var(--color-primary);
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 118px;
+
+  position: absolute;
+  right: -20px;
+  top: 0;
+  bottom: 0;
+  z-index: 300;
+  transition: var(--transition);
+
+  @include laptop{
+    right: -100%;
+
+    &.is-opened{
+      right: -20px;
+    }
+  }
+
+  @include tablet{
+    position: fixed;
+  }
+
+  &__nav-title{
+    margin-bottom: 30px;
+  }
+
+  &__nav-list{
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+    color: var(--color-grey-light);
+  }
+
+  &__nav-link{
+    transition: var(--transition);
+
+    @include hover{
+      color: var(--color-accent);
+    }
+  }
+
+  &__cart-btn{
+    align-self: start;
+
+    &::after{
+      @include flex-center;
+
+      content: '2';
+      font-family: inherit;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--color-light);
+
+      position: absolute;
+      left: 70%;
+      top: -60%;
+      width: 20px;
+      height: 20px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    @include hover{
+      *{
+        color: var(--color-accent);
+      }
+    }
+
+    *{
+      color: var(--color-light);
+      transition: var(--transition);
+    }
+  }
+}

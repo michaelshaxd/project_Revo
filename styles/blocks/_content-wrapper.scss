@@ -1,0 +1,101 @@
+@use '../helpers' as *;
+
+.content-wrapper{
+  display: block;
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-left: fluid(20,110);
+  padding-block: 10px;
+  max-width: none;
+
+  &::before,
+  &::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    width: fluid(20,110);
+    height: 100%;
+    z-index: 200;
+    transition: var(--transition);
+  }
+
+  &.is-scrolled-to-right{
+    .content-wrapper__button-previous{
+      opacity: 1;
+    }
+
+    &::after{
+      opacity: 0;
+    }
+  }
+
+  &.is-scrolled-to-end {
+    .content-wrapper__button-next {
+      opacity: 0;
+    }
+  }
+
+  &::before{
+    left: 0;
+  }
+
+  &::after{
+    right: 0;
+  }
+
+  &__button{
+    @include flex-center;
+    position: absolute;
+    top: 55%;
+    translate: 0 -50%;
+    z-index: 300;
+
+    width: fluid(30,48);
+    height: fluid(30,48);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    transition: var(--transition);
+
+    @include mobile{
+      top: 91%;
+      translate: none;
+    }
+
+    @include hover{
+      background-color: var(--color-light);
+
+      *{
+        color: var(--color-accent);
+      }
+    }
+
+    *{
+      color: var(--color-light);
+
+      @include tablet{
+        width: fluid(16,20);
+      }
+    }
+  }
+
+  &__button-previous{
+    //display: none;
+    rotate: 180deg;
+    left: 40px;
+    opacity: 0;
+
+    @include mobile{
+      left: 40%;
+    }
+  }
+
+  &__button-next{
+    right: 40px;
+
+    @include mobile{
+      right: 40%;
+    }
+  }
+}

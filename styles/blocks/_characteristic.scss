@@ -1,0 +1,30 @@
+@use '../helpers' as *;
+
+.characteristic{
+  position: relative;
+  color: var(--color-primary);
+  padding-left: 52px;
+  flex-shrink: 0;
+
+  &:first-child::before,
+  &:nth-child(2)::before{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: 0 -50%;
+  }
+  &:nth-child(2)::before{
+    content: url("../../images/giftset/mountain.svg");
+  }
+  &:first-child::before {
+    content: url("../../images/giftset/coffee.svg");
+  }
+
+  &__subtitle{
+    width: 100%;
+  }
+
+  &__title{
+    font-weight: 600;
+  }
+}

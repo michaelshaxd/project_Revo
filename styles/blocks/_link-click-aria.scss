@@ -1,0 +1,12 @@
+@use '../helpers' as *;
+
+.link-click-aria{
+  position: relative;
+
+  &::before{
+    content: '';
+    @include abs-center;
+    @include square(44);
+    transition: var(--transition);
+  }
+}

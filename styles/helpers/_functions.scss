@@ -1,0 +1,15 @@
+@use 'sass:math';
+
+@function fluid($min: 16, $max: 48) {
+  $maxViewportWidth: 1400;
+  $minViewportWidth: 390;
+
+  $slope: math.div(($max - $min), ($maxViewportWidth - $minViewportWidth));
+  $yAxisIntersection: -$minViewportWidth * $slope + $min;
+
+  @return clamp(
+    #{$min * 1px},
+    #{$yAxisIntersection * 1px} + #{$slope * 100vw},
+    #{$max * 1px}
+  );
+}

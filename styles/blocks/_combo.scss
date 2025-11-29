@@ -1,0 +1,65 @@
+@use '../helpers' as *;
+
+.combo{
+  background-image: linear-gradient(
+      to right,
+      var(--color-psevdo-light) 0%,
+      var(--color-psevdo-light) 77.15%,
+      var(--color-primary) 77.15%,
+      var(--color-primary) 100%
+  );
+  position: relative;
+
+  &__title{
+    @include mobile{
+      color: var(--color-accent);
+    }
+  }
+
+  &__content-wrapper{
+    &::before{
+      background-color: rgba(249, 251, 255, 0.7);
+    }
+
+    &::after{
+      background-color: rgba(65, 81, 103, 0.7);
+    }
+
+    .content-wrapper__button{
+      @include mobile{
+        top: 92%;
+      }
+    }
+  }
+
+  &__content-body{
+    display: flex;
+    column-gap: fluid(20,30);
+  }
+
+  .content-card{
+    flex-shrink: 0;
+    width: fluid(320,360);
+    flex-direction: column;
+
+    &__info{
+      display: block;
+      width: 100%;
+    }
+
+    &__price{
+      i{
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--color-primary);
+        text-decoration: line-through;
+      }
+    }
+
+    &__button{
+      &::after{
+        left: calc(100% + 65px);
+      }
+    }
+  }
+}

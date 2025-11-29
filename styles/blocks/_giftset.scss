@@ -1,0 +1,12 @@
+@use '../helpers' as *;
+
+.giftset{
+  background-image: linear-gradient(
+    to right,
+    var(--color-grey-light) 0%,
+    var(--color-grey-light) 77.15%,
+    var(--color-psevdo-light) 77.15%,
+    var(--color-psevdo-light) 100%,
+  );
+  padding-inline: fluid(20,130);
+}
